@@ -37,7 +37,7 @@ jobs:
           CHUNK=${{ matrix.chunk }}
           START=$((CHUNK*50))
           END=$((START+49))
-          if [ "$END" -gt 2166 ]; then END=2166; fi
+          if [ "$END" -gt 2165 ]; then END=2165; fi
           echo "rendering chunk $CHUNK frames $START-$END"
           npx remotion render src/index.ts EmuWar "chunk_${CHUNK}.mp4" --frames=$START-$END --codec h264 --crf 16 --scale 1 --browser-executable=$PWD/scripts/chrome-headless-wrapper.sh --gl angle --concurrency 1
       - name: Upload chunk
